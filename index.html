@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Workshop de Lipedema — com Izabel de Paula | 8 Agosto · Lisboa</title>
-<meta name="description" content="Workshop intensivo de 1 dia sobre lipedema: reduzir a dor, o inchaço e a retenção. Para quem tem lipedema e para quem o trata. 100% prático, certificado profissional. 8 de Agosto, 9h–19h, num hotel em Lisboa. Com Izabel de Paula — Body Shaper Expert®." />
+<meta name="description" content="Workshop intensivo de 1 dia sobre lipedema: reduzir a dor, o inchaço e a retenção. Para quem tem lipedema e para quem o trata. 100% prático, certificado profissional. 8 de Agosto, 10h–18h, num hotel em Lisboa. Com Izabel de Paula — Body Shaper Expert®." />
 <meta name="theme-color" content="#F3EEE4" />
 <meta property="og:title" content="Workshop de Lipedema — com Izabel de Paula" />
 <meta property="og:description" content="Não é gordura, é lipedema. Workshop de 1 dia para quem o tem e para quem o trata. Reduzir dor, inchaço e retenção. 8 Agosto · Lisboa." />
@@ -148,12 +148,17 @@
   @media(max-width:600px){.est .body{padding-left:4px}}
 
   /* resultados (before/after reais) */
-  .res-rail{display:flex;gap:16px;overflow-x:auto;padding:clamp(26px,4vw,42px) clamp(20px,5vw,48px) 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
-  .res-rail::-webkit-scrollbar{height:5px}.res-rail::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
-  .res-item{flex:0 0 auto;width:min(330px,76vw);scroll-snap-align:center;border-radius:2px;overflow:hidden;box-shadow:var(--shadow);position:relative;background:var(--cream2)}
-  .res-item img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
-  .res-item .tag{position:absolute;left:12px;top:12px;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:.4em .8em;font-size:.66rem;font-weight:600;letter-spacing:.14em}
+  .res-marquee{overflow:hidden;padding:clamp(26px,4vw,42px) 0 12px;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+  .res-rail{display:flex;gap:16px;width:max-content;padding:0 8px;animation:marq 50s linear infinite}
+  .res-marquee:hover .res-rail{animation-play-state:paused}
+  .res-item{flex:0 0 auto;width:min(320px,74vw);border-radius:2px;overflow:hidden;box-shadow:var(--shadow);position:relative;background:var(--cream2)}
+  .res-item img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4;animation:kenb 9s ease-in-out infinite alternate}
+  .res-item:nth-child(2n) img{animation-delay:-3s}
+  .res-item:nth-child(3n) img{animation-delay:-6s}
+  .res-item .tag{position:absolute;left:12px;top:12px;z-index:2;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:.4em .8em;font-size:.66rem;font-weight:600;letter-spacing:.14em}
   .res-hint{text-align:center;color:var(--muted);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;margin-top:.9rem}
+  @keyframes kenb{from{transform:scale(1)}to{transform:scale(1.09)}}
 
   /* especialista */
   .spec{background:var(--paper)}
@@ -235,13 +240,15 @@
   .dock .price-mini small{font-size:.6rem;color:var(--muted);letter-spacing:.04em}
   .dock .btn{flex:1;padding:.95em 1em}
 
-  /* faixa de autoridade */
-  .auth{background:var(--ink2);color:var(--on-dark);padding:15px 0}
-  .auth-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 1.8rem;text-align:center}
-  .auth-in span{font-size:.82rem;font-weight:500;letter-spacing:.03em;color:var(--on-dark-soft);display:inline-flex;align-items:center;gap:.45em}
-  .auth-in b{color:var(--gold3);font-family:var(--display);font-weight:500}
-  .auth-in .dt{width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.6}
-  @media(max-width:640px){.auth-in .dt{display:none}}
+  /* faixa de autoridade — marquee infinito */
+  .auth{background:var(--ink2);color:var(--on-dark);padding:15px 0;overflow:hidden;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+  .auth-track{display:flex;align-items:center;gap:2.6rem;width:max-content;animation:marq 34s linear infinite}
+  .auth:hover .auth-track{animation-play-state:paused}
+  .auth-track span{font-size:.82rem;font-weight:500;letter-spacing:.03em;color:var(--on-dark-soft);display:inline-flex;align-items:center;gap:.45em;white-space:nowrap}
+  .auth-track b{color:var(--gold3);font-family:var(--display);font-weight:500}
+  .auth-track .dt{width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.7;flex:none}
+  @keyframes marq{to{transform:translateX(-50%)}}
 
   /* programa do dia */
   .prog-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.5vw,32px);margin-top:clamp(28px,4vw,46px)}
@@ -253,16 +260,19 @@
   .prog li{display:flex;gap:.6em;align-items:flex-start;color:var(--muted);font-size:.97rem}
   .prog li svg{width:1.05em;height:1.05em;color:var(--gold);flex:none;margin-top:.3em}
 
-  /* testemunhos */
-  .tst-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(28px,4vw,46px)}
-  .tst{background:var(--cream);border:1px solid var(--line);border-radius:2px;padding:28px;display:flex;flex-direction:column;gap:1rem}
+  /* testemunhos — carrossel automático */
+  .tst-marquee{overflow:hidden;margin-top:clamp(28px,4vw,46px);padding:4px 0;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+  .tst-rail{display:flex;gap:16px;width:max-content;animation:marq 68s linear infinite}
+  .tst-marquee:hover .tst-rail{animation-play-state:paused}
+  .tst{flex:0 0 auto;width:min(340px,82vw);background:var(--paper);border:1px solid var(--line);border-radius:2px;padding:26px;display:flex;flex-direction:column;gap:.9rem;white-space:normal}
   .tst .stars{color:var(--gold);letter-spacing:3px;font-size:1rem}
-  .tst p{font-family:var(--display);font-style:italic;font-size:1.16rem;color:var(--ink);margin:0;line-height:1.36}
+  .tst p{font-family:var(--display);font-style:italic;font-size:1.12rem;color:var(--ink);margin:0;line-height:1.38}
   .tst .who{display:flex;align-items:center;gap:.7rem;margin-top:auto}
-  .tst .av{width:42px;height:42px;border-radius:50%;background:var(--cream2);color:var(--gold);display:grid;place-items:center;font-family:var(--display);font-weight:500;font-size:1.1rem;flex:none}
+  .tst .av{width:42px;height:42px;border-radius:50%;background:linear-gradient(150deg,var(--gold2),var(--gold-deep,#8A6D28));color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:500;font-size:1.1rem;flex:none}
   .tst .who b{font-family:var(--sans);font-weight:600;font-size:.92rem;display:block;color:var(--ink)}
-  .tst .who small{color:var(--muted);font-size:.78rem}
-  .tst-note{text-align:center;color:var(--terra);font-size:.8rem;margin-top:1.3rem;font-weight:500}
+  .tst .who small{color:var(--muted);font-size:.78rem;display:inline-flex;align-items:center;gap:.3em}
+  .tst-note{text-align:center;color:var(--faint);font-size:.8rem;margin-top:1.4rem}
 
   /* garantia */
   .guar{display:flex;align-items:center;gap:1rem;max-width:520px;margin:1.4rem auto 0;background:rgba(236,228,212,.05);border:1px solid var(--line-dark);border-radius:2px;padding:1rem 1.3rem;text-align:left}
@@ -270,7 +280,11 @@
   .guar b{font-family:var(--display);font-weight:500;font-size:1.1rem;color:#fff;display:block;line-height:1.1}
   .guar small{color:var(--on-dark-soft);font-size:.85rem}
 
-  @media(max-width:760px){.prog-grid,.tst-grid{grid-template-columns:1fr}}
+  @media(max-width:760px){.prog-grid{grid-template-columns:1fr}}
+  @media(prefers-reduced-motion:reduce){
+    .auth-track,.res-rail,.tst-rail{animation:none!important}
+    .res-item img{animation:none!important}
+  }
   html.anim .rv{opacity:0;transform:translateY(22px)}
   html.anim .rv.in{opacity:1;transform:none;transition:opacity .8s var(--ease),transform .8s var(--ease)}
 
@@ -292,7 +306,7 @@
   <div class="nav-in">
     <a class="logo" href="#topo"><img src="img/logo-izb.png" alt="Izabel de Paula" /><span class="wm">Lipedema Express</span></a>
     <div class="nav-r">
-      <span class="nav-date"><b>8 AGO</b> · Lisboa · 9h–19h</span>
+      <span class="nav-date"><b>8 AGO</b> · Lisboa · 10h–18h</span>
       <a class="btn btn-gold" href="#inscricao">Garantir vaga</a>
     </div>
   </div>
@@ -308,7 +322,7 @@
       <p class="sub">Pernas que incham, doem e não mudam com dieta nem ginásio. Num workshop de 1 dia, aprende a <b>reduzir o lipedema, a dor e o inchaço</b> — para ti, ou para as tuas clientes.</p>
       <div class="facts">
         <span><b>8 Agosto</b></span>
-        <span>9h — 19h</span>
+        <span>10h — 18h</span>
         <span>Hotel · Lisboa</span>
         <span>100% prático</span>
         <span><b>Certificado profissional</b></span>
@@ -324,19 +338,30 @@
         <span class="reg">Body Shaper Expert®</span>
         <img src="img/izabel.jpg" alt="Izabel de Paula, formadora e terapeuta master" fetchpriority="high" />
       </div>
-      <div class="stamp"><b>+30</b><small>anos a transformar corpos e carreiras</small></div>
+      <div class="stamp"><b data-count="30" data-prefix="+">+30</b><small>anos a transformar corpos e carreiras</small></div>
     </div>
   </div>
 </section>
 
-<!-- FAIXA DE AUTORIDADE -->
-<div class="auth">
-  <div class="wrap auth-in">
-    <span>Vista na <b>SIC</b> &amp; <b>RTP</b></span><span class="dt"></span>
+<!-- FAIXA DE AUTORIDADE — marquee infinito -->
+<div class="auth" aria-label="Reconhecimento e media">
+  <div class="auth-track">
+    <span>Vista na <b>SIC Mulher</b></span><span class="dt"></span>
+    <span><b>RTP1</b> · Praça da Alegria</span><span class="dt"></span>
+    <span>Revista <b>Máxima</b></span><span class="dt"></span>
+    <span><b>Forbes</b></span><span class="dt"></span>
     <span>Autora de <b>4 livros</b></span><span class="dt"></span>
     <span>Clínicas em <b>Lisboa</b> e <b>Porto</b></span><span class="dt"></span>
-    <span><b>+36.000</b> mulheres tratadas</span><span class="dt"></span>
-    <span><b>+30 anos</b> de prática</span>
+    <span><b>+36.000</b> mulheres</span><span class="dt"></span>
+    <span><b>+30 anos</b> de prática</span><span class="dt"></span>
+    <span aria-hidden="true">Vista na <b>SIC Mulher</b></span><span class="dt" aria-hidden="true"></span>
+    <span aria-hidden="true"><b>RTP1</b> · Praça da Alegria</span><span class="dt" aria-hidden="true"></span>
+    <span aria-hidden="true">Revista <b>Máxima</b></span><span class="dt" aria-hidden="true"></span>
+    <span aria-hidden="true"><b>Forbes</b></span><span class="dt" aria-hidden="true"></span>
+    <span aria-hidden="true">Autora de <b>4 livros</b></span><span class="dt" aria-hidden="true"></span>
+    <span aria-hidden="true">Clínicas em <b>Lisboa</b> e <b>Porto</b></span><span class="dt" aria-hidden="true"></span>
+    <span aria-hidden="true"><b>+36.000</b> mulheres</span><span class="dt" aria-hidden="true"></span>
+    <span aria-hidden="true"><b>+30 anos</b> de prática</span><span class="dt" aria-hidden="true"></span>
   </div>
 </div>
 
@@ -394,7 +419,7 @@
     </div>
     <div class="prog-grid rv">
       <div class="prog">
-        <div class="ph"><b>Manhã</b><small>9H — 13H · ENTENDER</small></div>
+        <div class="ph"><b>Manhã</b><small>10H — 13H · ENTENDER</small></div>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Reconhecer o lipedema e classificar os 4 estágios</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Distinguir lipedema de gordura e de linfedema</li>
@@ -403,7 +428,7 @@
         </ul>
       </div>
       <div class="prog">
-        <div class="ph"><b>Tarde</b><small>14H — 19H · PRATICAR</small></div>
+        <div class="ph"><b>Tarde</b><small>14H — 18H · PRATICAR</small></div>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Protocolo de redução — mãos na massa</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Drenagem e técnicas para reduzir dor e inchaço</li>
@@ -453,44 +478,48 @@
       <p class="lede" style="margin-top:1rem">Casos reais tratados com os métodos Izabel de Paula. É isto que vais aprender a entregar.</p>
     </div>
   </div>
-  <div class="res-rail rv">
-    <figure class="res-item"><span class="tag">ANTES · DEPOIS</span><img src="img/ba-2.jpg" alt="Antes e depois - resultado real Izabel de Paula" loading="lazy"></figure>
-    <figure class="res-item"><span class="tag">ANTES · DEPOIS</span><img src="img/ba-3.jpg" alt="Antes e depois - resultado real Izabel de Paula" loading="lazy"></figure>
-    <figure class="res-item"><span class="tag">ANTES · DEPOIS</span><img src="img/ba-4.jpg" alt="Antes e depois - resultado real Izabel de Paula" loading="lazy"></figure>
-    <figure class="res-item"><span class="tag">ANTES · DEPOIS</span><img src="img/ba-5.jpg" alt="Antes e depois - resultado real Izabel de Paula" loading="lazy"></figure>
-    <figure class="res-item"><span class="tag">ANTES · DEPOIS</span><img src="img/ba-6.jpg" alt="Antes e depois - resultado real Izabel de Paula" loading="lazy"></figure>
-    <figure class="res-item"><span class="tag">ANTES · DEPOIS</span><img src="img/ba-7.jpg" alt="Antes e depois - resultado real Izabel de Paula" loading="lazy"></figure>
-    <figure class="res-item"><span class="tag">ANTES · DEPOIS</span><img src="img/ba-8.jpg" alt="Antes e depois - resultado real Izabel de Paula" loading="lazy"></figure>
+  <div class="res-marquee rv">
+    <div class="res-rail">
+      <figure class="res-item"><span class="tag">RESULTADO REAL</span><img src="img/iba-1.jpg" alt="Antes e depois — resultado real Izabel de Paula" loading="lazy"></figure>
+      <figure class="res-item"><span class="tag">RESULTADO REAL</span><img src="img/iba-2.jpg" alt="Antes e depois — resultado real Izabel de Paula" loading="lazy"></figure>
+      <figure class="res-item"><span class="tag">RESULTADO REAL</span><img src="img/iba-3.jpg" alt="Antes e depois — resultado real Izabel de Paula" loading="lazy"></figure>
+      <figure class="res-item"><span class="tag">RESULTADO REAL</span><img src="img/iba-4.jpg" alt="Antes e depois — resultado real Izabel de Paula" loading="lazy"></figure>
+      <figure class="res-item"><span class="tag">RESULTADO REAL</span><img src="img/iba-5.jpg" alt="Antes e depois — resultado real Izabel de Paula" loading="lazy"></figure>
+      <figure class="res-item"><span class="tag">RESULTADO REAL</span><img src="img/iba-6.jpg" alt="Antes e depois — resultado real Izabel de Paula" loading="lazy"></figure>
+      <figure class="res-item" aria-hidden="true"><span class="tag">RESULTADO REAL</span><img src="img/iba-1.jpg" alt="" loading="lazy"></figure>
+      <figure class="res-item" aria-hidden="true"><span class="tag">RESULTADO REAL</span><img src="img/iba-2.jpg" alt="" loading="lazy"></figure>
+      <figure class="res-item" aria-hidden="true"><span class="tag">RESULTADO REAL</span><img src="img/iba-3.jpg" alt="" loading="lazy"></figure>
+      <figure class="res-item" aria-hidden="true"><span class="tag">RESULTADO REAL</span><img src="img/iba-4.jpg" alt="" loading="lazy"></figure>
+      <figure class="res-item" aria-hidden="true"><span class="tag">RESULTADO REAL</span><img src="img/iba-5.jpg" alt="" loading="lazy"></figure>
+      <figure class="res-item" aria-hidden="true"><span class="tag">RESULTADO REAL</span><img src="img/iba-6.jpg" alt="" loading="lazy"></figure>
+    </div>
   </div>
-  <p class="res-hint">← arrasta para ver mais casos →</p>
 </section>
 
-<!-- TESTEMUNHOS (SUBSTITUIR pelas avaliações reais da Izabel) -->
+<!-- TESTEMUNHOS — avaliações reais do Google -->
 <section class="pad estagios">
   <div class="wrap">
     <div class="sec-head center rv" style="margin:0 auto">
       <span class="eye kicker" style="justify-content:center">Quem já confiou</span>
       <h2 class="h2">O que dizem as <em>clientes da Izabel.</em></h2>
+      <p class="lede" style="margin-top:.8rem"><b style="color:var(--gold);font-family:var(--display);font-size:1.15rem">★★★★★ 5,0</b> · avaliações reais no Google</p>
     </div>
-    <div class="tst-grid rv">
-      <div class="tst">
-        <span class="stars">★★★★★</span>
-        <p>“Andei anos sem saber o que tinha. Aqui percebi o que era o lipedema e como cuidar — as pernas ficaram mais leves e a dor diminuiu.”</p>
-        <div class="who"><span class="av">—</span><span><b>[Nome do cliente]</b><small>substituir por avaliação real</small></span></div>
-      </div>
-      <div class="tst">
-        <span class="stars">★★★★★</span>
-        <p>“Sou esteticista e passei a saber reconhecer e tratar lipedema. Ganhei um serviço que me diferencia e clientes que voltam.”</p>
-        <div class="who"><span class="av">—</span><span><b>[Nome do cliente]</b><small>substituir por avaliação real</small></span></div>
-      </div>
-      <div class="tst">
-        <span class="stars">★★★★★</span>
-        <p>“Finalmente alguém que não me disse ‘é só fazer dieta’. Saí com um plano — e com esperança.”</p>
-        <div class="who"><span class="av">—</span><span><b>[Nome do cliente]</b><small>substituir por avaliação real</small></span></div>
-      </div>
-    </div>
-    <p class="tst-note">⚠ Exemplos de layout — substituir pelas avaliações REAIS da Izabel antes de divulgar.</p>
   </div>
+  <div class="tst-marquee rv">
+    <div class="tst-rail" id="tstRail">
+      <div class="tst"><span class="stars">★★★★★</span><p>“Fiz a minha formação Body Shaper com a Izabel de Paula, e foi simplesmente fantástica.”</p><div class="who"><span class="av">O</span><span><b>Odália Bento</b><small>Cliente · Google</small></span></div></div>
+      <div class="tst"><span class="stars">★★★★★</span><p>“A Izabel é uma profissional de excelência, com uma equipa fantástica. Logo nos primeiros tratamentos sentem-se os resultados.”</p><div class="who"><span class="av">S</span><span><b>Síria Fezas Vital</b><small>Cliente · Google</small></span></div></div>
+      <div class="tst"><span class="stars">★★★★★</span><p>“Maravilhosa, uma profissional em quem podemos confiar e uma pessoa inspiradora. Recomendo 100%.”</p><div class="who"><span class="av">V</span><span><b>Vânia Almeida</b><small>Cliente · Google</small></span></div></div>
+      <div class="tst"><span class="stars">★★★★★</span><p>“A clínica da Izabel é incrível. A Izabel é uma inspiração. Aconselho a 1000%.”</p><div class="who"><span class="av">C</span><span><b>Carla Valada</b><small>Cliente · Google</small></span></div></div>
+      <div class="tst"><span class="stars">★★★★★</span><p>“Excelente profissional. Com o método Izabel de Paula consegui alcançar o meu objetivo.”</p><div class="who"><span class="av">C</span><span><b>Célia Ferreira Ruivo</b><small>Cliente · Google</small></span></div></div>
+      <div class="tst"><span class="stars">★★★★★</span><p>“Sou cliente há 5 anos. As massagens já fazem parte da minha rotina — os resultados são incríveis!”</p><div class="who"><span class="av">M</span><span><b>Matilde Araújo</b><small>Cliente · Google</small></span></div></div>
+      <div class="tst"><span class="stars">★★★★★</span><p>“Tomei o Detox e o Pernas Leves três meses e notei uma diferença enorme. Recomendo a todas!”</p><div class="who"><span class="av">A</span><span><b>Ana Teixeira</b><small>Cliente · Google</small></span></div></div>
+      <div class="tst"><span class="stars">★★★★★</span><p>“Profissional maravilhosa! Estou impressionada com os resultados. Só tenho a agradecer.”</p><div class="who"><span class="av">F</span><span><b>Fernanda Hamann</b><small>Cliente · Google</small></span></div></div>
+      <div class="tst"><span class="stars">★★★★★</span><p>“A Izabel é incrível. O melhor atendimento que já tive em Portugal. Recomendo de olhos fechados.”</p><div class="who"><span class="av">C</span><span><b>Camila Trivino</b><small>Cliente · Google</small></span></div></div>
+      <div class="tst"><span class="stars">★★★★★</span><p>“Conheço a Izabel dos programas de TV. Uma lutadora, que incentiva os outros a lutar pelo que acreditam.”</p><div class="who"><span class="av">M</span><span><b>Maria Emília Xavier</b><small>Cliente · Google</small></span></div></div>
+    </div>
+  </div>
+  <div class="wrap"><p class="tst-note">Avaliações reais de clientes da Clínica Izabel de Paula (Google). Os resultados podem variar.</p></div>
 </section>
 
 <!-- ESPECIALISTA -->
@@ -502,9 +531,9 @@
       <h2 class="h2">Izabel de Paula</h2>
       <p class="lede" style="margin-top:.8rem">Pioneira do Body Shaping em Portugal. Começou na drenagem linfática pós-operatória e construiu um método próprio, hoje reconhecido em todo o país. Simples por design. Sem complicar.</p>
       <div class="spec-stats">
-        <div><b>+30</b><small>anos de prática clínica</small></div>
-        <div><b>+36.000</b><small>mulheres tratadas</small></div>
-        <div><b>4</b><small>métodos próprios</small></div>
+        <div><b data-count="30" data-prefix="+">+30</b><small>anos de prática clínica</small></div>
+        <div><b data-count="36000" data-prefix="+">+36.000</b><small>mulheres tratadas</small></div>
+        <div><b data-count="4">4</b><small>métodos próprios</small></div>
       </div>
       <p>Clínicas em Lisboa e Porto, colunista na <b>SIC</b> e <b>RTP</b>, autora de 4 livros e criadora dos métodos Barriga Fit®, Levanta Bumbum®, Leg Fit Express® e Fit Express®.</p>
       <div class="spec-creds">
@@ -523,7 +552,7 @@
     </div>
     <div class="form-grid">
       <div class="info-card rv">
-        <div class="info-row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><div><b>8 de Agosto</b><small>Sábado · das 9h00 às 19h00</small></div></div>
+        <div class="info-row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><div><b>8 de Agosto</b><small>Sábado · das 10h00 às 18h00</small></div></div>
         <div class="info-row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><div><b>Hotel em Lisboa</b><small>Ambiente profissional · morada após inscrição</small></div></div>
         <div class="info-row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M3 20h5M4 4h16v9a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/></svg></span><div><b>100% prático · pequeno grupo</b><small>Imersão hands-on, com prática individual</small></div></div>
         <div class="info-row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/></svg></span><div><b>Certificado profissional</b><small>Entregue no fim do workshop</small></div></div>
@@ -553,7 +582,7 @@
       <div class="big">€<span>299</span></div>
       <div class="u">Workshop intensivo de 1 dia · certificado incluído</div>
       <ul class="stack">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Dia inteiro (9h–19h) com Izabel de Paula, 100% prático</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Dia inteiro (10h–18h) com Izabel de Paula, 100% prático</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Protocolo completo: lipedema, celulite, retenção e circulação</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Certificado profissional</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Material de apoio + coffee break, num hotel em Lisboa</li>
@@ -579,7 +608,7 @@
       <details class="qa" open><summary>Preciso de experiência prévia?<span class="pl">+</span></summary><div class="a">Não é obrigatório. É ideal para profissionais da área, mas também recebe quem quer entrar no setor ou aprender a cuidar do próprio lipedema. Começamos do essencial e vamos ao avançado.</div></details>
       <details class="qa"><summary>O certificado é reconhecido?<span class="pl">+</span></summary><div class="a">Sim. Recebes um certificado profissional europeu emitido pela CIBOM, que valoriza o teu currículo e a tua clínica.</div></details>
       <details class="qa"><summary>É mesmo prático?<span class="pl">+</span></summary><div class="a">Totalmente. É uma imersão hands-on em pequeno grupo — sais a saber executar o protocolo, não só a teoria.</div></details>
-      <details class="qa"><summary>Onde é e o que está incluído?<span class="pl">+</span></summary><div class="a">Num hotel em Lisboa, a 8 de Agosto das 9h às 19h. Inclui a formação completa, material de apoio, coffee break e o certificado. A morada exata é enviada após a inscrição.</div></details>
+      <details class="qa"><summary>Onde é e o que está incluído?<span class="pl">+</span></summary><div class="a">Num hotel em Lisboa, a 8 de Agosto das 10h às 18h. Inclui o workshop completo, material de apoio, coffee break e o certificado. A morada exata é enviada após a inscrição.</div></details>
       <details class="qa"><summary>Como garanto a minha vaga?<span class="pl">+</span></summary><div class="a">Carrega em “Garantir vaga” e falas connosco para concluir a inscrição. As vagas são limitadas e por ordem de inscrição.</div></details>
     </div>
   </div>
@@ -588,7 +617,7 @@
 <!-- FINAL -->
 <section class="final pad">
   <div class="wrap">
-    <p class="date-big rv">8 de Agosto · Lisboa · 9h — 19h</p>
+    <p class="date-big rv">8 de Agosto · Lisboa · 10h — 18h</p>
     <h2 class="h2 rv">O lipedema tem <em>solução.</em></h2>
     <p class="lede rv">Um dia que pode mudar a tua vida — ou a das tuas clientes. As vagas são limitadas e por ordem de inscrição.</p>
     <a class="btn btn-gold btn-lg rv" href="#" data-cta>Quero a minha vaga por €299</a>
@@ -615,14 +644,36 @@
   onScroll();addEventListener('scroll',onScroll,{passive:true});
   document.getElementById('yr').textContent=new Date().getFullYear();
 
-  var WA_INSCRICAO="351965474558"; // número de inscrições da formação
-  var MSG="Olá! Quero inscrever-me na Formação Lipedema Express de 8 de Agosto (Lisboa). Podem enviar os detalhes?";
+  var WA_INSCRICAO="351965474558"; // número de inscrições do workshop
+  var MSG="Olá! Quero inscrever-me no Workshop de Lipedema de 8 de Agosto (Lisboa). Podem enviar os detalhes?";
   document.querySelectorAll('[data-cta]').forEach(function(a){
     a.setAttribute('href','https://wa.me/'+WA_INSCRICAO+'?text='+encodeURIComponent(MSG));
     a.setAttribute('target','_blank');a.setAttribute('rel','noopener');
   });
 
-  if(document.documentElement.classList.contains('anim')&&'IntersectionObserver'in window){
+  // duplica o carrossel de reviews para loop infinito perfeito
+  var tstRail=document.getElementById('tstRail');
+  if(tstRail){tstRail.innerHTML+=tstRail.innerHTML;}
+
+  var anim=document.documentElement.classList.contains('anim');
+
+  // contador animado (+30, +36.000, 4)
+  function fmt(n,pre){return (pre||'')+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
+  function animateCount(el){
+    var target=parseInt(el.dataset.count,10)||0, pre=el.dataset.prefix||'', dur=1600, start=null;
+    function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/dur,1);var e=1-Math.pow(1-p,3);el.textContent=fmt(target*e,pre);if(p<1)requestAnimationFrame(step);else el.textContent=fmt(target,pre);}
+    requestAnimationFrame(step);
+  }
+  var counters=document.querySelectorAll('[data-count]');
+  if(!anim||!('IntersectionObserver'in window)){
+    counters.forEach(function(el){el.textContent=fmt(parseInt(el.dataset.count,10),el.dataset.prefix);});
+  }else{
+    var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){animateCount(e.target);cio.unobserve(e.target);}});},{threshold:.5});
+    counters.forEach(function(el){cio.observe(el);});
+  }
+
+  // reveals subtis
+  if(anim&&'IntersectionObserver'in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1,rootMargin:'0px 0px -6% 0px'});
     document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
     setTimeout(function(){document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in');});},2600);
