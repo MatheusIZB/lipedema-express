@@ -101,6 +101,19 @@
   .dor-card b{position:absolute;left:16px;bottom:14px;z-index:2;font-family:var(--serif);font-size:1.25rem;color:#fff}
   .dor-note{margin-top:clamp(28px,4vw,44px);text-align:center;font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,1rem+1.6vw,2rem);color:#fff;max-width:22ch;margin-left:auto;margin-right:auto}
   .dor-note em{color:var(--gold2);font-style:italic}
+  /* casos reais — carrossel imersivo */
+  .casos-rail{display:flex;gap:14px;overflow-x:auto;padding:clamp(28px,4vw,48px) clamp(20px,5vw,44px) 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+  .casos-rail::-webkit-scrollbar{height:6px}.casos-rail::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+  .caso{flex:0 0 auto;width:min(300px,72vw);aspect-ratio:3/4;scroll-snap-align:center;position:relative;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow);background:#0a0908}
+  .caso img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.82) contrast(1.06) brightness(.94);transition:transform .6s var(--ease)}
+  .caso:hover img{transform:scale(1.05)}
+  .caso::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(15,14,12,.22),transparent 32%,transparent 52%,rgba(15,14,12,.92))}
+  .caso::after{content:"";position:absolute;inset:0;z-index:2;border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px rgba(228,200,126,.28);pointer-events:none}
+  .caso .lab{position:absolute;left:14px;top:14px;z-index:3;font-family:var(--sans);font-size:.62rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#14100a;background:linear-gradient(120deg,var(--gold2),var(--gold));padding:.4em .75em;border-radius:999px}
+  .caso .cap{position:absolute;left:16px;right:16px;bottom:15px;z-index:3}
+  .caso .cap b{font-family:var(--serif);font-size:1.2rem;color:#fff;display:block;line-height:1.08}
+  .caso .cap small{color:var(--gold2);font-size:.76rem;font-weight:600;letter-spacing:.02em}
+  .dor-swipe{text-align:center;color:var(--muted-d);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;margin-top:1rem}
 
   /* aprender */
   .learn-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 30px;margin-top:clamp(30px,4vw,50px)}
@@ -284,19 +297,23 @@
 <section class="dor pad">
   <div class="wrap">
     <div class="sec-head center rv" style="margin:0 auto">
-      <span class="eye d kicker-rule">O problema</span>
-      <h2 class="h2">A tua cliente tem lipedema.<br><span class="it">E vai a quem souber tratar.</span></h2>
-      <p class="lede" style="margin-top:.9rem">Gordura que não sai com dieta, pernas pesadas, celulite dolorosa, retenção, flacidez. A maioria dos profissionais não sabe reconhecer nem tratar — e perde a cliente. Tu não vais.</p>
+      <span class="eye d kicker-rule">A dor real</span>
+      <h2 class="h2">Isto é lipedema.<br><span class="it">E a tua cliente já o tem.</span></h2>
+      <p class="lede" style="margin-top:.9rem">Gordura que não sai com dieta, pernas pesadas, celulite dolorosa, retenção. A maioria dos profissionais não sabe reconhecer nem tratar — e perde a cliente para quem sabe. Tu vais ser quem sabe.</p>
     </div>
-    <div class="dor-grid rv">
-      <div class="dor-card"><img src="img/pain-inchaco.jpg" alt="Inchaço e retenção"><b>Inchaço &amp; retenção</b></div>
-      <div class="dor-card"><img src="img/pain-celulite.jpg" alt="Celulite dolorosa"><b>Celulite dolorosa</b></div>
-      <div class="dor-card"><img src="img/pain-gordura.jpg" alt="Gordura localizada"><b>Gordura que não sai</b></div>
-      <div class="dor-card"><img src="img/pain-flacidez.jpg" alt="Flacidez"><b>Flacidez &amp; pele</b></div>
-      <div class="dor-card"><img src="img/pain-autoestima.jpg" alt="Autoestima"><b>Pernas pesadas</b></div>
-      <div class="dor-card"><img src="img/pain-menopausa.jpg" alt="Alterações hormonais"><b>Má circulação</b></div>
-    </div>
-    <p class="dor-note rv">Não é só estética. É <em>saúde</em> — venosa e linfática.</p>
+  </div>
+  <div class="casos-rail rv">
+    <figure class="caso"><span class="lab">Caso real</span><img src="img/caso-5.jpg" alt="Caso real de lipedema — ancas e coxas" loading="lazy" decoding="async"><div class="cap"><b>Ancas &amp; coxas</b><small>Gordura desproporcional</small></div></figure>
+    <figure class="caso"><span class="lab">Caso real</span><img src="img/caso-1.jpg" alt="Caso real de lipedema — pernas e tornozelos" loading="lazy" decoding="async"><div class="cap"><b>Pernas &amp; tornozelos</b><small>Peso, retenção e dor</small></div></figure>
+    <figure class="caso"><span class="lab">Caso real</span><img src="img/caso-6.jpg" alt="Caso real de lipedema — ancas e glúteos" loading="lazy" decoding="async"><div class="cap"><b>Ancas &amp; glúteos</b><small>Contorno alterado</small></div></figure>
+    <figure class="caso"><span class="lab">Caso real</span><img src="img/caso-7.jpg" alt="Caso real de lipedema — coxas" loading="lazy" decoding="async"><div class="cap"><b>Coxas</b><small>Celulite dolorosa</small></div></figure>
+    <figure class="caso"><span class="lab">Caso real</span><img src="img/caso-3.jpg" alt="Caso real de lipedema — joelhos" loading="lazy" decoding="async"><div class="cap"><b>Joelhos</b><small>Nódulos de gordura</small></div></figure>
+    <figure class="caso"><span class="lab">Caso real</span><img src="img/caso-2.jpg" alt="Caso real de lipedema — tornozelos" loading="lazy" decoding="async"><div class="cap"><b>Tornozelos</b><small>Sinal do anel</small></div></figure>
+    <figure class="caso"><span class="lab">Caso real</span><img src="img/caso-4.jpg" alt="Caso real de lipedema — joelhos e pernas" loading="lazy" decoding="async"><div class="cap"><b>Joelhos &amp; pernas</b><small>Progressão do lipedema</small></div></figure>
+  </div>
+  <div class="wrap">
+    <p class="dor-swipe rv">← arrasta para ver os casos →</p>
+    <p class="dor-note rv" style="margin-top:1.4rem">Não é só estética. É <em>saúde</em> — venosa e linfática.</p>
   </div>
 </section>
 
@@ -527,7 +544,7 @@
   document.getElementById('yr').textContent=new Date().getFullYear();
 
   // CTA de inscrição — WhatsApp (número a definir pelo Matheus)
-  var WA_INSCRICAO="351XXXXXXXXX"; // <<< substituir pelo número real de inscrições
+  var WA_INSCRICAO="351932966085"; // <<< confirmar: número de inscrições da formação
   var MSG="Olá! Quero inscrever-me na Formação Lipedema Express de 8 de Agosto (Lisboa). Podem enviar os detalhes?";
   document.querySelectorAll('[data-cta]').forEach(function(a){
     a.setAttribute('href','https://wa.me/'+WA_INSCRICAO+'?text='+encodeURIComponent(MSG));
