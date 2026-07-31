@@ -50,10 +50,10 @@
   /* botões — ouro discreto */
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;font-family:var(--sans);font-weight:600;font-size:1rem;
     padding:1.05em 1.9em;border-radius:2px;border:0;cursor:pointer;transition:transform .2s var(--ease),background .2s,color .2s,box-shadow .2s var(--ease);white-space:nowrap;letter-spacing:.01em}
-  .btn-gold{background:var(--ink);color:var(--cream);box-shadow:var(--shadow-soft)}
-  .btn-gold:hover{background:var(--gold);color:#fff;transform:translateY(-2px)}
-  .btn-out{background:transparent;color:var(--ink);border:1px solid var(--line)}
-  .btn-out:hover{border-color:var(--ink)}
+  .btn-gold{background:linear-gradient(135deg,var(--gold3),#A67E28);color:#1c150c;box-shadow:0 14px 30px -14px rgba(156,124,54,.55)}
+  .btn-gold:hover{background:linear-gradient(135deg,var(--gold2),#8A6D28);color:#fff;transform:translateY(-2px);box-shadow:0 22px 42px -14px rgba(156,124,54,.72)}
+  .btn-out{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+  .btn-out:hover{background:rgba(156,124,54,.08);border-color:var(--gold)}
   .btn-out-d{background:transparent;color:var(--on-dark);border:1px solid var(--line-dark)}
   .btn-out-d:hover{border-color:var(--gold3);color:#fff}
   .btn-lg{font-size:1.06rem;padding:1.15em 2.2em}
@@ -109,11 +109,13 @@
   .dor .lede{color:var(--on-dark-soft)}
   .dor .eye{color:var(--gold3)}
   .dor .kicker::before{background:var(--gold3)}
-  .casos-rail{display:flex;gap:16px;overflow-x:auto;padding:clamp(28px,4vw,46px) clamp(20px,5vw,48px) 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
-  .casos-rail::-webkit-scrollbar{height:5px}.casos-rail::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
-  .caso{flex:0 0 auto;width:min(345px,84vw);aspect-ratio:3/4;scroll-snap-align:center;position:relative;border-radius:2px;overflow:hidden;box-shadow:0 30px 60px -34px rgba(0,0,0,.7);background:#0a0806}
-  .caso img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.86) contrast(1.05);transition:transform .6s var(--ease)}
-  .caso:hover img{transform:scale(1.04)}
+  .casos-marquee{overflow:hidden;padding:clamp(28px,4vw,46px) 0 12px}
+  .casos-rail{display:flex;gap:16px;width:max-content;padding:0 8px;animation:marq 46s linear infinite}
+  .casos-marquee:hover .casos-rail{animation-play-state:paused}
+  .caso{flex:0 0 auto;width:min(345px,84vw);aspect-ratio:3/4;position:relative;border-radius:2px;overflow:hidden;box-shadow:0 30px 60px -34px rgba(0,0,0,.7);background:#0a0806}
+  .caso img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.86) contrast(1.05);animation:kenb 10s ease-in-out infinite alternate}
+  .caso:nth-child(2n) img{animation-delay:-3.5s}
+  .caso:nth-child(3n) img{animation-delay:-7s}
   .caso::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(18,13,8,.18),transparent 34%,transparent 50%,rgba(18,13,8,.92))}
   .caso::after{content:"";position:absolute;inset:0;z-index:2;box-shadow:inset 0 0 0 1px rgba(201,174,106,.3)}
   .caso .lab{position:absolute;left:13px;top:13px;z-index:3;font-family:var(--sans);font-size:.6rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--espresso);background:var(--gold3);padding:.4em .75em}
@@ -148,8 +150,7 @@
   @media(max-width:600px){.est .body{padding-left:4px}}
 
   /* resultados (before/after reais) */
-  .res-marquee{overflow:hidden;padding:clamp(26px,4vw,42px) 0 12px;
-    -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+  .res-marquee{overflow:hidden;padding:clamp(26px,4vw,42px) 0 12px}
   .res-rail{display:flex;gap:16px;width:max-content;padding:0 8px;animation:marq 50s linear infinite}
   .res-marquee:hover .res-rail{animation-play-state:paused}
   .res-item{flex:0 0 auto;width:min(320px,74vw);border-radius:2px;overflow:hidden;box-shadow:var(--shadow);position:relative;background:var(--cream2)}
@@ -208,8 +209,7 @@
   .price .stack{list-style:none;padding:0;margin:1.7rem 0;display:grid;gap:.75rem;text-align:left}
   .price .stack li{display:flex;gap:.6em;align-items:flex-start;color:var(--on-dark);font-size:.98rem}
   .price .stack svg{width:1.15em;height:1.15em;color:var(--gold3);flex:none;margin-top:.18em}
-  .price .btn-gold{background:var(--gold);color:#fff;width:100%}
-  .price .btn-gold:hover{background:var(--gold2)}
+  .price .btn-gold{width:100%}
   .price .scarce{margin-top:1rem;font-size:.85rem;color:var(--gold3)}
 
   /* faq */
@@ -241,13 +241,12 @@
   .dock .btn{flex:1;padding:.95em 1em}
 
   /* faixa de autoridade — marquee infinito */
-  .auth{background:var(--ink2);color:var(--on-dark);padding:15px 0;overflow:hidden;
-    -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
-  .auth-track{display:flex;align-items:center;gap:2.6rem;width:max-content;animation:marq 34s linear infinite}
+  .auth{background:var(--paper);color:var(--ink);padding:18px 0;overflow:hidden;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+  .auth-track{display:flex;align-items:center;gap:2.4rem;width:max-content;animation:marq 34s linear infinite}
   .auth:hover .auth-track{animation-play-state:paused}
-  .auth-track span{font-size:.82rem;font-weight:500;letter-spacing:.03em;color:var(--on-dark-soft);display:inline-flex;align-items:center;gap:.45em;white-space:nowrap}
-  .auth-track b{color:var(--gold3);font-family:var(--display);font-weight:500}
-  .auth-track .dt{width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.7;flex:none}
+  .auth-track span{font-size:.84rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);display:inline-flex;align-items:center;gap:.5em;white-space:nowrap}
+  .auth-track b{color:var(--gold);font-family:var(--display);font-weight:700;letter-spacing:.01em}
+  .auth-track .dt{width:5px;height:5px;border-radius:50%;background:var(--gold);flex:none}
   @keyframes marq{to{transform:translateX(-50%)}}
 
   /* programa do dia */
@@ -261,8 +260,7 @@
   .prog li svg{width:1.05em;height:1.05em;color:var(--gold);flex:none;margin-top:.3em}
 
   /* testemunhos — carrossel automático */
-  .tst-marquee{overflow:hidden;margin-top:clamp(28px,4vw,46px);padding:4px 0;
-    -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+  .tst-marquee{overflow:hidden;margin-top:clamp(28px,4vw,46px);padding:4px 0}
   .tst-rail{display:flex;gap:16px;width:max-content;animation:marq 68s linear infinite}
   .tst-marquee:hover .tst-rail{animation-play-state:paused}
   .tst{flex:0 0 auto;width:min(340px,82vw);background:var(--paper);border:1px solid var(--line);border-radius:2px;padding:26px;display:flex;flex-direction:column;gap:.9rem;white-space:normal}
@@ -281,9 +279,12 @@
   .guar small{color:var(--on-dark-soft);font-size:.85rem}
 
   @media(max-width:760px){.prog-grid{grid-template-columns:1fr}}
+  /* fitinha dourada no topo das caixas brancas */
+  .info-card,.prog,.tst{position:relative}
+  .info-card::before,.prog::before,.tst::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#C9AE6A,#9C7C36);border-radius:2px 2px 0 0;z-index:1}
   @media(prefers-reduced-motion:reduce){
-    .auth-track,.res-rail,.tst-rail{animation:none!important}
-    .res-item img{animation:none!important}
+    .auth-track,.res-rail,.tst-rail,.casos-rail{animation:none!important}
+    .res-item img,.caso img{animation:none!important}
   }
   html.anim .rv{opacity:0;transform:translateY(22px)}
   html.anim .rv.in{opacity:1;transform:none;transition:opacity .8s var(--ease),transform .8s var(--ease)}
@@ -374,7 +375,8 @@
       <p class="lede" style="margin-top:1rem">Anos a ouvir “é só perder peso”. Mas o lipedema não sai com dieta nem ginásio — é uma doença que tem tratamento certo. Olha os casos reais. Se te reconheces, este workshop é para ti.</p>
     </div>
   </div>
-  <div class="casos-rail rv">
+  <div class="casos-marquee rv">
+    <div class="casos-rail" id="casosRail">
     <figure class="caso"><span class="lab">Caso real</span><img src="img/caso-5.jpg" alt="Caso real de lipedema — ancas e coxas" loading="lazy" decoding="async"><div class="cap"><b>Ancas &amp; coxas</b><small>Gordura desproporcional</small></div></figure>
     <figure class="caso"><span class="lab">Caso real</span><img src="img/caso-1.jpg" alt="Caso real de lipedema — pernas e tornozelos" loading="lazy" decoding="async"><div class="cap"><b>Pernas &amp; tornozelos</b><small>Peso, retenção e dor</small></div></figure>
     <figure class="caso"><span class="lab">Caso real</span><img src="img/caso-6.jpg" alt="Caso real de lipedema — ancas e glúteos" loading="lazy" decoding="async"><div class="cap"><b>Ancas &amp; glúteos</b><small>Contorno alterado</small></div></figure>
@@ -382,9 +384,9 @@
     <figure class="caso"><span class="lab">Caso real</span><img src="img/caso-3.jpg" alt="Caso real de lipedema — joelhos" loading="lazy" decoding="async"><div class="cap"><b>Joelhos</b><small>Nódulos de gordura</small></div></figure>
     <figure class="caso"><span class="lab">Caso real</span><img src="img/caso-2.jpg" alt="Caso real de lipedema — tornozelos" loading="lazy" decoding="async"><div class="cap"><b>Tornozelos</b><small>Sinal do anel</small></div></figure>
     <figure class="caso"><span class="lab">Caso real</span><img src="img/caso-4.jpg" alt="Caso real de lipedema — joelhos e pernas" loading="lazy" decoding="async"><div class="cap"><b>Joelhos &amp; pernas</b><small>Progressão do lipedema</small></div></figure>
+    </div>
   </div>
   <div class="wrap">
-    <p class="dor-swipe rv">← arrasta para ver os casos →</p>
     <p class="dor-note rv">Não é frescura, nem falta de dieta.<br>É <em>lipedema</em> — e tem solução.</p>
   </div>
 </section>
@@ -651,9 +653,8 @@
     a.setAttribute('target','_blank');a.setAttribute('rel','noopener');
   });
 
-  // duplica o carrossel de reviews para loop infinito perfeito
-  var tstRail=document.getElementById('tstRail');
-  if(tstRail){tstRail.innerHTML+=tstRail.innerHTML;}
+  // duplica os carrosséis (reviews + casos) para loop infinito perfeito
+  ['tstRail','casosRail'].forEach(function(id){var r=document.getElementById(id);if(r){r.innerHTML+=r.innerHTML;}});
 
   var anim=document.documentElement.classList.contains('anim');
 
